@@ -1,0 +1,48 @@
+﻿@model EventAIS.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="form-page">
+    <h1 class="form-title">Регистрация</h1>
+
+    <div class="form-container">
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FullName" class="form-label">ФИО</label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label">Пароль</label>
+                <input asp-for="Password" type="password" class="form-control" />
+                <span asp-validation-for="Password" class="validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword" class="form-label">Подтвердите пароль</label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                <span asp-validation-for="ConfirmPassword" class="validation-error"></span>
+            </div>
+
+            <div class="form-buttons">
+                <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Назад</a>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </div>
+
+            <div class="mt-3">
+                <p>Уже есть аккаунт? <a asp-action="Login">Войдите</a></p>
+            </div>
+        </form>
+    </div>
+</div>

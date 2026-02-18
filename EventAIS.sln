@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventAIS", "EventAIS\EventAIS.csproj", "{99D56971-DB08-48BE-9BEE-26AC8DCDE921}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{99D56971-DB08-48BE-9BEE-26AC8DCDE921}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99D56971-DB08-48BE-9BEE-26AC8DCDE921}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99D56971-DB08-48BE-9BEE-26AC8DCDE921}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99D56971-DB08-48BE-9BEE-26AC8DCDE921}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EF489BF6-5E70-45E4-868F-9E2BCD517A29}
+	EndGlobalSection
+EndGlobal

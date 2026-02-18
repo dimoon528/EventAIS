@@ -1,0 +1,128 @@
+﻿@model EventAIS.Models.Event
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="event-details-page">
+    <div class="details-header">
+        <div>
+            <h1 class="details-title">@Model.Title</h1>
+            <div class="details-badges">
+                <span class="badge status-badge">@Model.Status</span>
+                <span class="badge category-badge">@Model.Category</span>
+                @if (Model.MaxParticipants.HasValue)
+                {
+                    var registeredCount = Model.Registrations?.Count(r => r.Status == "Зарегистрирован") ?? 0;
+                    <span class="badge participants-badge">
+                        @registeredCount/@Model.MaxParticipants участников
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="details-actions">
+            @if (ViewBag.UserRole == "Admin" ||
+                        (ViewBag.UserRole == "Organizer" && Model.OrganizerId == ViewBag.UserId))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Удалить</a>
+            }
+            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+        </div>
+    </div>
+
+    <div class="details-content">
+        <div class="details-main">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="event-image-container">
+                    <img src="@Model.ImageUrl" class="event-detail-image" alt="@Model.Title">
+                </div>
+            }
+
+            <div class="info-card">
+                <h3>Информация о мероприятии</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Дата и время:</strong>
+                        <span>@Model.EventDate.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Место проведения:</strong>
+                        <span>@Model.Location</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Категория:</strong>
+                        <span>@Model.Category</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Статус:</strong>
+                        <span>@Model.Status</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description-card">
+                <h3>Описание</h3>
+                <p class="description-text">@Html.Raw(Model.Description.Replace("\n", "<br>"))</p>
+            </div>
+
+            <div class="registration-section">
+                @if (ViewBag.IsAuthenticated)
+                {
+                    if (ViewBag.IsRegistered)
+                    {
+                        <div class="registration-status registered">
+                            Вы зарегистрированы на это мероприятие
+                        </div>
+                        <form asp-action="CancelRegistration" method="post">
+                            <input type="hidden" name="eventId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-danger">Отменить регистрацию</button>
+                        </form>
+                    }
+                    else if (Model.Status == "Запланировано")
+                    {
+                        <form asp-action="Register" method="post">
+                            <input type="hidden" name="eventId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+                        </form>
+                    }
+                }
+                else
+                {
+                    <div class="registration-status not-logged">
+                        Для регистрации необходимо <a asp-action="Login" asp-controller="Account">войти в систему</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="details-sidebar">
+            <div class="sidebar-card">
+                <h4>Участники</h4>
+                @if (Model.Registrations?.Any() == true)
+                {
+                    <div class="participants-list">
+                        @foreach (var registration in Model.Registrations.Where(r => r.Status == "Зарегистрирован").Take(5))
+                        {
+                            <div class="participant">
+                                @registration.User?.FullName
+                            </div>
+                        }
+                        @if (Model.Registrations.Count(r => r.Status == "Зарегистрирован") > 5)
+                        {
+                            <div class="more-participants">
+                                и еще @(Model.Registrations.Count(r => r.Status == "Зарегистрирован") - 5) участников
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="no-participants">Пока нет участников</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

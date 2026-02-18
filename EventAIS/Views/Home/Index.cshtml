@@ -1,0 +1,92 @@
+﻿@model List<EventAIS.Models.Event>
+
+@{
+    ViewData["Title"] = "Система мероприятий";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Добро пожаловать в систему мероприятий</h1>
+    <p class="lead">Организуйте и участвуйте в корпоративных мероприятиях</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8 offset-md-2">
+        <div class="alert alert-info">
+            <h5>Предстоящие мероприятия</h5>
+            <p class="mb-0">Здесь вы можете увидеть ближайшие события и зарегистрироваться на них.</p>
+        </div>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <h3 class="mb-3">Ближайшие мероприятия</h3>
+    <div class="row">
+        @foreach (var eventItem in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@eventItem.Title</h5>
+                        <p class="card-text text-muted">
+                            <i class="bi bi-calendar-event"></i>
+                            @eventItem.EventDate.ToString("dd.MM.yyyy HH:mm")
+                        </p>
+                        <p class="card-text">
+                            <i class="bi bi-geo-alt"></i> @eventItem.Location
+                        </p>
+                        <p class="card-text">
+                            <span class="badge bg-primary">@eventItem.Category</span>
+                            @if (eventItem.MaxParticipants.HasValue)
+                            {
+                                <span class="badge bg-secondary">
+                                    @eventItem.Registrations?.Count(r => r.Status == "Зарегистрирован")/@eventItem.MaxParticipants
+                                </span>
+                            }
+                        </p>
+                        <a href="@Url.Action("Details", "Events", new { id = eventItem.Id })"
+                           class="btn btn-outline-primary btn-sm">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Index", "Events")" class="btn btn-primary">
+            Все мероприятия
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        На данный момент нет запланированных мероприятий.
+    </div>
+}
+
+@if (!ViewBag.IsAuthenticated)
+{
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Новый пользователь?</h5>
+                    <p class="card-text">Зарегистрируйтесь, чтобы участвовать в мероприятиях</p>
+                    <a href="@Url.Action("Register", "Account")" class="btn btn-success">Регистрация</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Уже есть аккаунт?</h5>
+                    <p class="card-text">Войдите в систему, чтобы получить доступ</p>
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-primary">Вход</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,29 @@
+﻿<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Система мероприятий</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="navbar">
+        <a asp-controller="Home" asp-action="Index">Главная</a>
+        <a asp-controller="Events" asp-action="Index">Мероприятия</a>
+        <a asp-controller="Events" asp-action="Calendar">Календарь</a>
+
+        @if (Context.Session.GetString("UserId") != null)
+        {
+            <a asp-controller="Account" asp-action="Profile">Профиль</a>
+            <a asp-controller="Account" asp-action="Logout">Выход</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Вход</a>
+            <a asp-controller="Account" asp-action="Register">Регистрация</a>
+        }
+    </div>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

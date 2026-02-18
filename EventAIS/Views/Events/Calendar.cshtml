@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Календарь мероприятий";
+}
+
+<div class="calendar-page">
+    <h1 class="calendar-title">Календарь мероприятий</h1>
+
+    <div class="calendar-controls">
+        <a asp-action="Calendar"
+           asp-route-year="@(ViewBag.Year - 1)"
+           asp-route-month="@ViewBag.Month"
+           class="btn btn-secondary">
+            ← @(ViewBag.Year - 1)
+        </a>
+
+        <a asp-action="Calendar"
+           asp-route-year="@ViewBag.Year"
+           asp-route-month="@(ViewBag.Month - 1)"
+           class="btn btn-secondary">
+            ← Предыдущий
+        </a>
+
+        <span class="current-month">@ViewBag.MonthName @ViewBag.Year</span>
+
+        <a asp-action="Calendar"
+           asp-route-year="@ViewBag.Year"
+           asp-route-month="@(ViewBag.Month + 1)"
+           class="btn btn-secondary">
+            Следующий →
+        </a>
+
+        <a asp-action="Calendar"
+           asp-route-year="@(ViewBag.Year + 1)"
+           asp-route-month="@ViewBag.Month"
+           class="btn btn-secondary">
+            @(ViewBag.Year + 1) →
+        </a>
+    </div>
+
+    <div class="calendar-grid">
+        <div class="calendar-header">
+            <div class="calendar-day-name">Пн</div>
+            <div class="calendar-day-name">Вт</div>
+            <div class="calendar-day-name">Ср</div>
+            <div class="calendar-day-name">Чт</div>
+            <div class="calendar-day-name">Пт</div>
+            <div class="calendar-day-name">Сб</div>
+            <div class="calendar-day-name">Вс</div>
+        </div>
+
+        @{
+            var firstDay = ViewBag.FirstDayOfMonth as DateTime? ?? DateTime.Now;
+            var daysInMonth = ViewBag.DaysInMonth ?? 30;
+            var startDay = (int)firstDay.DayOfWeek;
+            startDay = startDay == 0 ? 6 : startDay - 1;
+
+            var day = 1;
+            var currentDate = DateTime.Now;
+        }
+
+        @for (int week = 0; week < 6; week++)
+        {
+            <div class="calendar-week">
+                @for (int weekday = 0; weekday < 7; weekday++)
+                {
+                    var cellClass = "calendar-day";
+
+                    @if (week == 0 && weekday < startDay)
+                    {
+                        <div class="@cellClass empty"></div>
+                    }
+                    else if (day <= daysInMonth)
+                    {
+                        var cellDate = new DateTime(ViewBag.Year, ViewBag.Month, day);
+                        var isToday = cellDate.Date == currentDate.Date;
+
+                        if (isToday)
+                        {
+                            cellClass += " today";
+                        }
+
+                        <div class="@cellClass">
+                            <div class="day-number">@day</div>
+
+                            @{
+                                var eventsByDay = ViewBag.EventsByDay as Dictionary<DateTime, List<EventAIS.Models.Event>>;
+                                if (eventsByDay?.ContainsKey(cellDate.Date) == true)
+                                {
+                                    var dayEvents = eventsByDay[cellDate.Date];
+                                    <div class="day-events">
+                                        @foreach (var ev in dayEvents.Take(2))
+                                        {
+                                            <div class="day-event">
+                                                <a asp-action="Details" asp-route-id="@ev.Id">
+                                                    @ev.Title
+                                                </a>
+                                            </div>
+                                        }
+                                        @if (dayEvents.Count > 2)
+                                        {
+                                            <div class="more-events">
+                                                еще @(dayEvents.Count - 2)
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                day++;
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="@cellClass empty"></div>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

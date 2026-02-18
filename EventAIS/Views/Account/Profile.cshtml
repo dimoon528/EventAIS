@@ -1,0 +1,35 @@
+﻿@model EventAIS.Models.User
+
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="profile-container">
+    <h1 class="profile-title">Мой профиль</h1>
+
+    <div class="profile-card">
+        <h3 class="profile-card-title">Личная информация</h3>
+
+        <div class="profile-info-item">
+            <strong>Имя:</strong> @Model.FullName
+        </div>
+
+        <div class="profile-info-item">
+            <strong>Email:</strong> @Model.Email
+        </div>
+
+        <div class="profile-info-item">
+            <strong>Роль:</strong>
+            <span class="profile-role-badge">@Model.Role</span>
+        </div>
+
+        <div class="profile-info-item">
+            <strong>Дата регистрации:</strong> @Model.CreatedDate.ToString("dd.MM.yyyy")
+        </div>
+
+        <div class="profile-actions">
+            <a href="/" class="btn btn-primary">На главную</a>
+            <a asp-action="Logout" class="btn btn-secondary">Выйти</a>
+        </div>
+    </div>
+</div>

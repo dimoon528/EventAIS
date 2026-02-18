@@ -1,0 +1,125 @@
+﻿@model List<EventAIS.Models.Event>
+
+@{
+    ViewData["Title"] = "Мероприятия";
+}
+
+<div class="events-page">
+    <h1 class="page-title">Мероприятия</h1>
+
+    @if (ViewBag.UserRole == "Admin" || ViewBag.UserRole == "Organizer")
+    {
+        <div class="action-buttons">
+            <a asp-action="Create" class="btn btn-primary create-btn">Создать мероприятие</a>
+        </div>
+    }
+    <div class="filters-container">
+        <form method="get" class="filters-form">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label class="filter-label">Категория</label>
+                    <select name="category" class="filter-select">
+                        @foreach (var category in ViewBag.Categories)
+                        {
+                            <option value="@category" selected="@(ViewBag.SelectedCategory == category)">
+                                @category
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Статус</label>
+                    <select name="status" class="filter-select">
+                        @foreach (var status in ViewBag.Statuses)
+                        {
+                            <option value="@status" selected="@(ViewBag.SelectedStatus == status)">
+                                @status
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="submit" class="btn btn-primary">Применить</button>
+                    <a asp-action="Index" class="btn btn-secondary">Сбросить</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="events-grid">
+            @foreach (var eventItem in Model)
+            {
+                <div class="event-card">
+                    <div class="event-header">
+                        <h5 class="event-title">@eventItem.Title</h5>
+                        <span class="event-status event-status-@eventItem.Status.ToLower()">
+                            @eventItem.Status
+                        </span>
+                    </div>
+
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📅</span>
+                            <span>@eventItem.EventDate.ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">📍</span>
+                            <span>@eventItem.Location</span>
+                        </div>
+                    </div>
+
+                    <div class="event-badges">
+                        <span class="badge badge-category">@eventItem.Category</span>
+
+                        @if (eventItem.MaxParticipants.HasValue)
+                        {
+                            var registeredCount = eventItem.Registrations?.Count(r => r.Status == "Зарегистрирован") ?? 0;
+                            <span class="badge badge-participants">
+                                @registeredCount/@eventItem.MaxParticipants
+                            </span>
+                        }
+                </div>
+
+                <div class="event-description">
+                    @(eventItem.Description.Length > 100 ?
+                                    eventItem.Description.Substring(0, 100) + "..." :
+                                    eventItem.Description)
+            </div>
+
+                    <div class="event-actions">
+                        <a asp-action="Details" asp-route-id="@eventItem.Id" class="btn btn-primary btn-sm">
+                            Подробнее
+                        </a>
+
+                @if (ViewBag.UserRole == "Admin" ||
+                                (ViewBag.UserRole == "Organizer" && eventItem.OrganizerId == ViewBag.UserId))
+                        {
+                            <div class="admin-actions">
+                                <a asp-action="Edit" asp-route-id="@eventItem.Id" class="btn btn-warning btn-sm">
+                                    Изменить
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@eventItem.Id" class="btn btn-danger btn-sm">
+                                    Удалить
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="events-count">
+            Показано @Model.Count мероприятий
+        </div>
+    }
+    else
+    {
+        <div class="no-events">
+            <p>Мероприятий не найдено. Попробуйте изменить параметры фильтрации.</p>
+        </div>
+    }
+</div>
